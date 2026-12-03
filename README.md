@@ -1,4 +1,4 @@
-# Loan Application Gateway - HUOKAInG THARA BANK
+# Loan Application Gateway - HUOKAING THARA BANK
 ## 🚀 Key Features
 
 * **Bilingual Interface:** Fully localized forms and documentation supporting both **Khmer (ភាសាខ្មែរ)** and **English**.
