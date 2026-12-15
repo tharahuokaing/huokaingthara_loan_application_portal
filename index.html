@@ -38,7 +38,17 @@
       </div>
     </section>
 
-    <form id="loanForm" autocomplete="off">
+    <form
+      id="loanForm"
+      autocomplete="off"
+      data-facebook-url="https://www.facebook.com/share/1En8EptTVD/"
+    >
+      <!-- Confirmation & Redirect Status Banner (shown after submit) -->
+      <div id="loanStatusBanner" class="hidden" role="status" aria-live="polite">
+        <div id="loanStatusTitle"></div>
+        <div id="loanStatusMessage"></div>
+      </div>
+
       <fieldset class="form-section">
         <legend>១. ព័ត៌មានផ្ទាល់ខ្លួន / Personal Information</legend>
 
@@ -117,7 +127,7 @@
           <p>The Bank reserves the right to verify the applicant's credit history through the Credit Bureau Cambodia (CBC) and relevant institutions in compliance with applicable banking regulations.</p>
 
           <h4>៣. ការបញ្ជូនទិន្នន័យទៅកាន់បណ្តាញទំនាក់ទំនង (Communication Routing Protocol)</h4>
-          <p>តាមរយៈការចុចប៊ូតុង "បញ្ជូនទិន្នន័យ និងទាក់ទង" ប្រព័ន្ធនឹងរក្សាទុកសំណុំទិន្នន័យពាក្យស្នើសុំរបស់អ្នកសម្រាប់ការបោះពុម្ព (PDF) និងបញ្ជូនទិសដៅរបស់អ្នកទៅកាន់ការិយាល័យបម្រើអតិថិជនឌីជីថលផ្លូវការរបស់ធនាគារ (Official Message Node) ដើម្បីបន្តការពិនិត្យឯកសារ និងសម្ភាសន៍។</p>
+          <p>តាមរយៈការចុចប៊ូតុង "បញ្ជូនទិន្នន័យ និងទាក់ទង" ប្រព័ន្ធនឹងរក្សាទុកសំណុំទិន្ន័យពាក្យស្នើសុំរបស់អ្នកសម្រាប់ការបោះពុម្ព (PDF) និងបញ្ជូនទិសដៅរបស់អ្នកទៅកាន់ការិយាល័យបម្រើអតិថិជនឌីជីថលផ្លូវការរបស់ធនាគារ (Official Message Node) ដើម្បីបន្តការពិនិត្យឯកសារ និងសម្ភាសន៍។</p>
           <p>By clicking "Submit &amp; Connect", the system caches your application details for processing and routes your session directly to the Bank's official digital customer desk for processing and verification.</p>
         </div>
 
@@ -142,7 +152,6 @@
   </div>
 
   <script src="app.js"></script>
-  <script src="ultra_secure_mode.js"></script>
   <script src="music.js"></script>
 </body>
 </html>
