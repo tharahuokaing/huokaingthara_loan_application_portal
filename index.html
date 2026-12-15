@@ -4,18 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Loan Application Gateway - HUOKAING THARA BANK</title>
-  
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-Frame-Options" content="DENY">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="shortcut icon" href="bank.jpg" type="image/jpeg" />
 </head>
 <body>
-
   <div class="loan-container" id="printableArea">
     <header class="loan-header">
       <div class="bank-brand">
@@ -27,24 +26,28 @@
 
     <!-- Hero Banner -->
     <section class="hero-fullscreen">
-      <img src="borrow.jpg" alt="HUOKAING THARA Opening" class="img-full-cover" onerror="this.src='https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200'">
+      <img
+        src="borrow.jpg"
+        alt="HUOKAING THARA Opening"
+        class="img-full-cover"
+        onerror="this.src='https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200'"
+      />
       <div class="hero-overlay">
         <h1>HUOKAING THARA BANK</h1>
         <p>Official Borrow Website &amp; Loan Application Portal</p>
       </div>
     </section>
-   
+
     <form id="loanForm" autocomplete="off">
-      
       <fieldset class="form-section">
         <legend>១. ព័ត៌មានផ្ទាល់ខ្លួន / Personal Information</legend>
-        
+
         <div class="form-grid">
           <div class="input-group">
             <label for="fullName">ឈ្មោះពេញ / Full Name</label>
             <input type="text" id="fullName" required placeholder="e.g., HUOKAING THARA" />
           </div>
-          
+
           <div class="input-group">
             <label for="nationalId">អត្តសញ្ញាណប័ណ្ណ ឬ លិខិតឆ្លងដែន / National ID or Passport</label>
             <input type="text" id="nationalId" required placeholder="e.g., 010234567" />
@@ -64,11 +67,11 @@
 
       <fieldset class="form-section">
         <legend>២. ព័ត៌មានឥណទាន / Loan Requirements</legend>
-        
+
         <div class="form-grid">
           <div class="input-group">
             <label for="loanAmount">ចំនួនទឹកប្រាក់ស្នើសុំ (USD) / Requested Amount</label>
-            <input type="number" id="loanAmount" min="1000" step="1000" required placeholder="Minimum $1000" /> 
+            <input type="number" id="loanAmount" min="1000" step="1000" required placeholder="Minimum $1000" />
           </div>
 
           <div class="input-group">
@@ -82,7 +85,7 @@
             </select>
           </div>
 
-          <div class="input-group">
+          <div class="input-group input-group-full">
             <label for="loanPurpose">គោលបំណងនៃការប្រើប្រាស់ប្រាក់កម្ចី / Loan Purpose</label>
             <input type="text" id="loanPurpose" required placeholder="e.g., Business Expansion / Housing" />
           </div>
@@ -102,8 +105,8 @@
       </div>
 
       <fieldset class="form-section">
-        <legend>៣. លក្ខខណ្ឌ និងគោលការណ៍ / Terms & Conditions</legend>
-        
+        <legend>៣. លក្ខខណ្ឌ និងគោលការណ៍ / Terms &amp; Conditions</legend>
+
         <div class="terms-box" tabindex="0">
           <h4>១. ភាពត្រឹមត្រូវនៃព័ត៌មាន (Accuracy of Information)</h4>
           <p>អ្នកស្នើសុំត្រូវធានាថា រាល់ព័ត៌មាន និងឯកសារដែលបានផ្តល់ជូនទាំងអស់ពិតជាត្រឹមត្រូវ ពិតប្រាកដ និង ទាន់សម័យ។ ការផ្តល់ព័ត៌មានមិនពិតនឹងត្រូវចាត់ទុកជាការបដិសេធឥណទានភ្លាមៗ និងអាចប្រឈមមុខតាមផ្លូវច្បាប់។</p>
@@ -115,7 +118,7 @@
 
           <h4>៣. ការបញ្ជូនទិន្នន័យទៅកាន់បណ្តាញទំនាក់ទំនង (Communication Routing Protocol)</h4>
           <p>តាមរយៈការចុចប៊ូតុង "បញ្ជូនទិន្នន័យ និងទាក់ទង" ប្រព័ន្ធនឹងរក្សាទុកសំណុំទិន្នន័យពាក្យស្នើសុំរបស់អ្នកសម្រាប់ការបោះពុម្ព (PDF) និងបញ្ជូនទិសដៅរបស់អ្នកទៅកាន់ការិយាល័យបម្រើអតិថិជនឌីជីថលផ្លូវការរបស់ធនាគារ (Official Message Node) ដើម្បីបន្តការពិនិត្យឯកសារ និងសម្ភាសន៍។</p>
-          <p>By clicking "Submit & Connect", the system caches your application details for processing and routes your session directly to the Bank's official digital customer desk for processing and verification.</p>
+          <p>By clicking "Submit &amp; Connect", the system caches your application details for processing and routes your session directly to the Bank's official digital customer desk for processing and verification.</p>
         </div>
 
         <div class="checkbox-group">
@@ -135,11 +138,11 @@
           <span>បញ្ជូនទិន្នន័យ និងទាក់ទង / Submit &amp; Connect</span>
         </button>
       </div>
-
     </form>
   </div>
 
   <script src="app.js"></script>
+  <script src="ultra_secure_mode.js"></script>
   <script src="music.js"></script>
 </body>
 </html>
