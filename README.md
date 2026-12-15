@@ -1,39 +1,39 @@
-# Loan Application Gateway - HUOKAING THARA BANK
-## 🚀 Key Features
+# 🏦 HUOKAING THARA BANK — Loan Application Gateway (ធនាគារ ហួកាំង ថារ៉ា)
 
-* **Bilingual Interface:** Fully localized forms and documentation supporting both **Khmer (ភាសាខ្មែរ)** and **English**.
-* **Dynamic Loan Estimation:** Real-time calculation of estimated monthly payments based on requested loan amounts and terms at an 8.50% annual interest rate.
-* **Document Export & Printing:** Built-in PDF generation and printing support (`printPdfBtn`) to allow applicants to archive or submit hard copies.
-* **Security Headers & Practices:** Configured with robust security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`) and autocomplete protections.
-* **Responsive Design:** Optimized layout for desktop, tablet, and mobile devices using modern CSS.
+![Bank](https://img.shields.io/badge/Institution-Huokaing%20Thara%20Bank-c5a059?style=for-the-badge)
+![Integration](https://img.shields.io/badge/Backend-Google%20Sheets%20%28POST%29-10b981?style=for-the-badge)
+![Redirect](https://img.shields.io/badge/Post--Submit-Facebook%20Redirect-0f2b46?style=for-the-badge)
 
-## 📂 Project Structure
+Bilingual (Khmer & English) web portal for submitting credit and loan applications to **Huokaing Thara Bank (ធនាគារ ហួកាំង ថារ៉ា)**, storing records in Google Sheets via a Google Apps Script Web App (`POST`), displaying a bilingual confirmation banner, and redirecting to Facebook after successful submission.
 
-├── index.html            # Main loan application gateway interface
-├── style.css             # Core layout, styling, and typography (Inter & Kantumruy Pro fonts)
-├── app.js                # Form logic, dynamic interest/payment calculator, and validation
-├── ultra_secure_mode.js  # Additional security layer & session route handlers
-├── music.js              # Optional background/ambient script or interface effects
-├── bank.jpg              # Favicon image asset
-└── borrow.jpg            # Hero banner background image asset
+## ✨ Key Features
 
-## 🛠️ Getting Started & Installation
+- **Bilingual Loan Application Form (`index.html`):** Collects personal information, loan requirements (USD amount, term in months, purpose), and terms agreement in Khmer and English.
+- **Live Amortization Estimator (`app.js`):** Dynamically calculates estimated monthly payments at an `8.50%` annual interest rate as the user updates the loan amount or term.
+- **Google Sheets Storage + Local Backup (`app.js`):** Saves a local copy in `localStorage` (`htb_loan_applications_v1`) and sends a `POST` payload (`text/plain;charset=utf-8`) to `API_ENDPOINT`.
+- **Confirmation Banner & Facebook Redirect:** Displays `"ពាក្យស្នើសុំត្រូវបានរក្សាទុកក្នុង Google Sheets ដោយជោគជ័យ! / Application stored in Google Sheets successfully!"` inside `#loanStatusBanner` and redirects via `window.location.href` after a `1500ms` delay (`data-facebook-url` with fallback to `DEFAULT_FACEBOOK_URL`).
+- **Print / PDF Support (`style.css` & `app.js`):** Includes a print button (`#printPdfBtn`) and `@media print` styling for clean document printing or saving as PDF.
 
-To run or deploy this project locally, follow these simple steps:
+## 📂 Repository Structure
 
-1. **Clone the Repository:**
+├── index.html            # Loan application gateway markup, status banner, and data attributes
+├── style.css             # Responsive styling, status banner states, and print layout
+├── app.js                # Loan calculator, Google Sheets POST logic, status banner, and redirect
+├── ultra_secure_mode.js  # Security script hook
+├── music.js              # Audio/music script hook
+├── bank.jpg              # Bank icon / favicon asset
+├── borrow.jpg            # Hero banner image asset
+└── README.md             # Repository documentation
+⚙️ Configuration & Deployment
+Google Apps Script Web App: Deploy your Google Apps Script as a Web App and paste the /exec URL into API_ENDPOINT in app.js (or configure data-google-script-url on #loanForm).
 
-git clone https://github.com/your-username/huokaing-thara-bank-loan-gateway.git
-cd huokaing-thara-bank-loan-gateway
+Facebook Redirect URL: Set data-facebook-url on <form id="loanForm" ...> in index.html (and optionally update DEFAULT_FACEBOOK_URL in app.js).
 
-2. **Ensure Assets are in Place:**
-Make sure `bank.jpg` and `borrow.jpg` (or your preferred banner/icon replacements) exist in the root directory, or update the references in `index.html`.
-3. **Run Locally:**
-Open `index.html` directly in your web browser, or use a local development server (such as Live Server in VS Code) for the best experience.
+GitHub Pages:
 
-## ⚙️ How It Works
+Upload index.html, style.css, app.js, and your image/script assets to your GitHub repository.
 
-1. **Personal Information Entry:** Applicants provide their full name, National ID or Passport number, phone number, and email address.
-2. **Loan Requirements:** Select or input the desired loan amount (minimum $1000), repayment term (12 to 60 months), and stated loan purpose.
-3. **Real-time Calculation:** As inputs change, the interactive script calculates the estimated monthly repayment using standard amortization formulas.
-4. **Submission:** Upon checking the terms and conditions agreement, users can either print/save the document as a PDF or submit the form to connect with the digital customer service desk.
+Go to Settings > Pages, choose the main branch and / (root) folder, and click Save.
+
+🏷️ Tags
+#HuokaingTharaBank #LoanApplication #GoogleSheets #FacebookRedirect #ធនាគារហួកាំងថារ៉ា #ប្រាក់កម្ចី
