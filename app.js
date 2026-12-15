@@ -1,9 +1,12 @@
 const STORAGE_KEY = "htb_loan_applications_v1";
 
-// Paste your deployed Google Apps Script Web App URL (/exec) here:
+// 1. Replace with your deployed Google Apps Script Web App URL (/exec)
 const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbwdeGhR_9n41JbqYapztSKbRDwm8-yoUGXxnRH-G-jCeGjAQx6LdxyCvNbFUnv49RB-/exec";
 
-const ANNUAL_INTEREST_RATE = 0.085; // 8.50% annual rate matching #interestRateDisplay
+// 2. Fallback Facebook URL if data-facebook-url is not set on #loanForm
+const DEFAULT_FACEBOOK_URL = "https://www.facebook.com/share/1En8EptTVD/";
+const FACEBOOK_REDIRECT_DELAY_MS = 1500;
+const ANNUAL_INTEREST_RATE = 0.085; // 8.50% annual interest rate
 
 const loanForm = document.getElementById("loanForm");
 const loanAmountInput = document.getElementById("loanAmount");
@@ -11,8 +14,11 @@ const loanTermSelect = document.getElementById("loanTerm");
 const monthlyPaymentDisplay = document.getElementById("monthlyPaymentDisplay");
 const printPdfBtn = document.getElementById("printPdfBtn");
 const submitLoanBtn = document.getElementById("submitLoanBtn");
+const loanStatusBanner = document.getElementById("loanStatusBanner");
+const loanStatusTitle = document.getElementById("loanStatusTitle");
+const loanStatusMessage = document.getElementById("loanStatusMessage");
 
-// 1. Dynamic Monthly Loan Payment Calculator (Standard Amortization Formula)
+// Dynamic Monthly Loan Payment Calculator (Standard Amortization Formula)
 function calculateMonthlyPayment(principal, months, annualRate) {
   if (!principal || principal <= 0 || !months || months <= 0) return 0;
   const monthlyRate = annualRate / 12;
@@ -36,35 +42,23 @@ function updateLoanEstimate() {
 if (loanAmountInput) loanAmountInput.addEventListener("input", updateLoanEstimate);
 if (loanTermSelect) loanTermSelect.addEventListener("change", updateLoanEstimate);
 
-// 2. Print / Save as PDF Button
+// Print / Save as PDF Button
 if (printPdfBtn) {
   printPdfBtn.addEventListener("click", () => {
     window.print();
   });
 }
 
-// 3. Status Banner Helper (Creates a confirmation box above the form if not already in HTML)
+// Show Status Banner in index.html
 function showApplicationStatus(applicantName, appId, statusText, isError = false) {
-  let banner = document.getElementById("loanStatusBanner");
-  if (!banner && loanForm) {
-    banner = document.createElement("div");
-    banner.id = "loanStatusBanner";
-    banner.style.padding = "14px 18px";
-    banner.style.marginBottom = "18px";
-    banner.style.borderRadius = "10px";
-    banner.style.fontWeight = "600";
-    loanForm.parentNode.insertBefore(banner, loanForm);
-  }
-  if (!banner) return;
+  if (!loanStatusBanner || !loanStatusTitle || !loanStatusMessage) return;
 
-  banner.style.background = isError ? "#fef2f2" : "#ecfdf5";
-  banner.style.border = isError ? "1px solid #ef4444" : "1px solid #10b981";
-  banner.style.color = isError ? "#991b1b" : "#065f46";
-  banner.innerHTML = `
-    <div>សូមអរគុណ / Thank you, <strong>${applicantName}</strong> (Ref: <code>${appId}</code>)</div>
-    <div style="font-weight:400; font-size:0.92rem; margin-top:4px;">${statusText}</div>
-  `;
-  banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  loanStatusBanner.classList.remove("hidden");
+  loanStatusBanner.classList.toggle("is-error", Boolean(isError));
+
+  loanStatusTitle.textContent = `សូមអរគុណ / Thank you, ${applicantName} (Ref: ${appId})`;
+  loanStatusMessage.textContent = statusText;
+  loanStatusBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function saveApplicationLocally(record) {
@@ -77,12 +71,18 @@ function saveApplicationLocally(record) {
   }
 }
 
+function getTargetFacebookUrl() {
+  const fromForm = loanForm && loanForm.dataset ? (loanForm.dataset.facebookUrl || "").trim() : "";
+  const candidate = fromForm || DEFAULT_FACEBOOK_URL;
+  return /^https?:\/\/(www\.|m\.|mbasic\.)?facebook\.com\/.+/i.test(candidate) ? candidate : "";
+}
+
 async function sendLoanToGoogleSheets(record) {
   if (!API_ENDPOINT || API_ENDPOINT.includes("YOUR_SCRIPT_ID")) {
-    return "Saved locally in browser. Add your Google Apps Script /exec URL to API_ENDPOINT in app.js.";
+    throw new Error("API_ENDPOINT is not configured in app.js.");
   }
 
-  // text/plain avoids CORS preflight issues with Google Apps Script
+  // text/plain avoids CORS preflight issues with Google Apps Script Web Apps
   const response = await fetch(API_ENDPOINT, {
     method: "POST",
     redirect: "follow",
@@ -96,13 +96,13 @@ async function sendLoanToGoogleSheets(record) {
 
   const result = await response.json();
   if (result.status !== "success") {
-    throw new Error(result.message || "Google Sheets failed to save row.");
+    throw new Error(result.message || "Google Sheets did not confirm save.");
   }
 
   return "ពាក្យស្នើសុំត្រូវបានរក្សាទុកដោយជោគជ័យ! / Application stored successfully!";
 }
 
-// 4. Form Submission Handler
+// Handle Form Submit -> Save to Google Sheets -> Show Message -> Redirect to Facebook
 if (loanForm) {
   loanForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -139,12 +139,28 @@ if (loanForm) {
     showApplicationStatus(
       fullName,
       applicationId,
-      "កំពុងបញ្ជូនទិន្នន័យទៅកាន់ប្រព័ន្ធធនាគារ... / Sending..."
+      "កំពុងបញ្ជូនទិន្នន័យទៅកាន់ប្រព័ន្ធធនាគារ... / Saving application to the banking system...",
+      false
     );
 
     try {
-      const message = await sendLoanToGoogleSheets(record);
-      showApplicationStatus(fullName, applicationId, message, false);
+      const successMsg = await sendLoanToGoogleSheets(record);
+      const facebookUrl = getTargetFacebookUrl();
+
+      if (facebookUrl) {
+        showApplicationStatus(
+          fullName,
+          applicationId,
+          `${successMsg} — កំពុងបញ្ជូនទៅកាន់ Facebook... / Redirecting to Facebook...`,
+          false
+        );
+        setTimeout(() => {
+          window.location.href = facebookUrl;
+        }, FACEBOOK_REDIRECT_DELAY_MS);
+      } else {
+        showApplicationStatus(fullName, applicationId, successMsg, false);
+        if (submitLoanBtn) submitLoanBtn.disabled = false;
+      }
     } catch (error) {
       showApplicationStatus(
         fullName,
@@ -152,11 +168,9 @@ if (loanForm) {
         `Saved in browser, but Google Sheets failed: ${error.message}`,
         true
       );
-    } finally {
       if (submitLoanBtn) submitLoanBtn.disabled = false;
     }
   });
 }
 
-// Initialize calculation on page load
 updateLoanEstimate();
